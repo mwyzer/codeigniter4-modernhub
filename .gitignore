@@ -1,0 +1,62 @@
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# CodeIgniter 4
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+.env
+.env.example
+writable/cache/*
+writable/logs/*
+writable/session/*
+writable/uploads/*
+writable/debugbar/*
+writable/tests/*
+!writable/cache/index.html
+!writable/logs/index.html
+!writable/session/index.html
+!writable/uploads/index.html
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Vendor / Dependencies
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+/vendor/
+node_modules/
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Build / Coverage
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+/build/
+/coverage/
+.phpunit.result.cache
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Docker
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+mysql_data/
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# IDE / Editor
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# OS Files
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# E2E / Playwright
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+playwright-report/
+test-results/
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# Debug / Temp
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+*.log
+*.tmp
+*.swp
+*.bak

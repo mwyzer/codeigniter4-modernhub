@@ -1,0 +1,58 @@
+# ModernHub - Docker Compose
+# PHP + MySQL for CodeIgniter 4
+
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: modernhub-app
+    ports:
+      - "8080:80"
+    environment:
+      - CI_ENVIRONMENT=development
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=modernhub
+      - DB_USERNAME=modernhub
+      - DB_PASSWORD=modernhub_secret
+    volumes:
+      - ./writable:/var/www/html/writable
+      - ./tests:/var/www/html/tests
+      - ./app:/var/www/html/app
+      - ./public:/var/www/html/public
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - modernhub-network
+
+  db:
+    image: mysql:8.0
+    container_name: modernhub-db
+    ports:
+      - "3307:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_secret
+      - MYSQL_DATABASE=modernhub
+      - MYSQL_USER=modernhub
+      - MYSQL_PASSWORD=modernhub_secret
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - modernhub-network
+
+volumes:
+  mysql_data:
+
+networks:
+  modernhub-network:
+    driver: bridge

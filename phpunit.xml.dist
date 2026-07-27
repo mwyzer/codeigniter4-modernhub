@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
+    bootstrap="tests/bootstrap.php"
+    colors="true"
+    cacheDirectory="writable/tests/.phpunit.cache"
+    beStrictAboutOutputDuringTests="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/app/Models</directory>
+            <directory>tests/app/Entities</directory>
+            <directory>tests/app/Libraries</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+        <exclude>
+            <directory>app/Views</directory>
+            <directory>app/Config</directory>
+        </exclude>
+    </source>
+
+    <php>
+        <const name="ENVIRONMENT" value="testing"/>
+        <env name="CI_ENVIRONMENT" value="testing"/>
+        <env name="DB_HOST" value="db"/>
+        <env name="DB_USERNAME" value="modernhub"/>
+        <env name="DB_PASSWORD" value="modernhub_secret"/>
+        <env name="DB_NAME" value="modernhub"/>
+        <env name="DB_PORT" value="3306"/>
+    </php>
+</phpunit>
