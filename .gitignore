@@ -19,6 +19,7 @@ writable/tests/*
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 /vendor/
 node_modules/
+docs/
 
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 # Build / Coverage
