@@ -7,7 +7,10 @@ FROM php:8.2-apache
 WORKDIR /var/www/html
 
 # Install system dependencies
-RUN apt-get update && apt-get install -y \
+ENV DEBIAN_FRONTEND=noninteractive
+RUN rm -rf /var/lib/apt/lists/* && apt-get update && apt-get install -y \
+    -o Dpkg::Options::="--force-confdef" \
+    -o Dpkg::Options::="--force-confold" \
     git \
     unzip \
     libicu-dev \
@@ -46,7 +49,9 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY . .
 
 # Install PHP dependencies
-RUN composer install --no-interaction --no-ansi --optimize-autoloader --no-dev
+RUN composer --version && php -v
+RUN composer install --no-interaction --no-ansi --optimize-autoloader --no-dev -vvv
+RUN ls -la vendor
 
 # Patch Boot.php to include BaseConfig before Modules
 RUN sed -i "/require_once SYSTEMPATH . 'Modules\/Modules.php';/a\            require_once SYSTEMPATH . 'Config\/BaseConfig.php';" /var/www/html/vendor/codeigniter4/framework/system/Boot.php
